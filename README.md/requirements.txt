@@ -1,0 +1,45 @@
+# Fiziksel Tıp ve Rehabilitasyon Veriseti - EDA & Veri Ön İşleme Projesi
+
+Zeynep Zilan Korkmaz
+zzk603061@gmail.com
+
+
+## Proje Hakkında
+Bu proje kapsamında, 2235 gözlem ve 13 sütundan oluşan bir fiziksel tıp ve rehabilitasyon veriseti üzerinde çalışılmıştır.  
+
+Amaç, Keşifsel Veri Analizi (EDA) yapmak ve veriyi modellemeye hazır (temiz, tutarlı, analiz edilebilir) hale getirmektir.  
+
+Hedef değişken: TedaviSuresi (seans sayısı).  
+Bu proje kapsamında herhangi bir makine öğrenmesi modeli kurulmamış, yalnızca veri analizi ve ön işleme yapılmıştır.  
+
+
+##Proje Yapısı
+Pusula_Zeynep_Zilan_Korkmaz/
+│── data/
+│ └──Talent_Academy_Case_DT_2025.xlsx# Orijinal veri
+│ └── cleaned_dataset.csv # İşlenmiş veri
+│
+│── notebooks/
+│ └── Pusula_Talent_Proje (2).ipynb # Notebook dosyası
+│
+│── README.md
+│── requirements.txt
+
+## Adımlar
+
+### 1. Exploratory Data Analysis (EDA)
+- Veri setinin yapısı incelendi (`df.info(), df.describe()`).
+- Eksik değerler analiz edildi (`df.isnull().sum()`).
+- Sayısal değişkenler histogram & boxplot ile görselleştirildi.
+- Kategorik değişkenler bar grafiklerle incelendi.
+- Hedef değişken (TedaviSuresi) dağılımı çıkarıldı.
+-Korelasyon matrisioluşturuldu.
+- Scatter plotlar ile TedaviSuresi ↔ Yaş ve TedaviSuresi ↔ UygulamaSuresi ilişkileri analiz edildi.
+
+### 2. Data Pre-Processing
+- Eksik değerler SimpleImputer (ortalama) ve KNNImputer (komşuluk tabanlı) ile dolduruldu.
+- Kategorik değişkenler LabelEncoder ve OneHotEncoder ile sayısallaştırıldı.
+- `TedaviSuresi` ve `UygulamaSuresi` kolonları string ifadelerden temizlenip sayısala dönüştürüldü.
+- Sayısal kolonlar (Yaş, UygulamaSuresi, TedaviSuresi) StandardScaler ile ölçeklendirildi.
+- Temizlenmiş veri cleaned_dataset.csv olarak kaydedildi.
+
